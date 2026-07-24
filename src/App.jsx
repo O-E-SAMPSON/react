@@ -7,8 +7,12 @@ import ContactUs from './component/ContactUs'
 import Pricing from './component/Pricing'
 import Blog from './component/Blog'
 import NotFound from './component/NotFound'
+import Form from './component/Form'
 import { Routes, Route } from 'react-router-dom'
 import Navbar from './component/Navbar'
+import Granpa from './component/Granpa'
+import { MyProvider } from './component/MyContext'
+import OutPutUsers from './component/OutputUsers'
 
 
 /* BrowserRouter is a component that provides
@@ -54,23 +58,29 @@ component. The navigate function takes a path as an
 argument and changes the current route to that path,
 allowing you to control the navigation flow of your
 application. */
+//bg-gradient-to-r
 
 
 function App() {
 
 
   return (
-    <div className='bg-gradient-to-r from-amber-950 via-amber-500 to-amber-950 h-screen'>
-      <Navbar />
-      <Routes>
-        <Route path='/' element={<Home />} />
-        <Route path='/AboutUs' element={<AboutUs />} />
-        <Route path='/Pricing' element={<Pricing />} />
-        <Route path='/Blog' element={<Blog />} />
-        <Route path='/Services' element={<Services />} />
-        <Route path='/ContactUs' element={<ContactUs />} />
-        <Route path='*' element={<NotFound />} />
-      </Routes>
+    <div className="bg-gradient-to-r from-amber-950 via-amber-500 to-amber-950 h-screen relative">
+      <MyProvider>
+        <Navbar />
+        <Routes>
+          <Route path='/' element={<Home />} />
+          <Route path='/AboutUs' element={<AboutUs />} />
+          <Route path='/Pricing' element={<Pricing />} />
+          <Route path='/Blog' element={<Blog />} />
+          <Route path='/Services' element={<Services />} />
+          <Route path='/ContactUs' element={<ContactUs />} />
+          <Route path='/Form' element={<Form />} />
+          <Route path='/Granpa' element={<Granpa />} />
+          <Route path='/OutPutUsers' element={<OutPutUsers />} />
+          <Route path='*' element={<NotFound />} />
+        </Routes>
+      </MyProvider>
     </div>
   )
 }
